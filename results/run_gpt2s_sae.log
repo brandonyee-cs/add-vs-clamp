@@ -1,0 +1,46 @@
+
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1904.86it/s]
+
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 104/104 [00:00<00:00, 4403.11it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14279.39it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: <HOME>/.cache/huggingface/hub/models--cardiffnlp--twitter-roberta-base-sentiment-latest/snapshots/3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SAE feature 9148 s_f=0.653 score=0.30 cos(d_f,u)=0.201
+[gpt2s/sentiment] calibrated targets [0.47 0.94 1.4 ] add [1.32 2.68 4.27] clamp [2.28 3.44 4.82] flags {'clamp_cannot_reach': [False, False, False]} 77s
+  [gpt2s/sentiment] base done 21s
+  [gpt2s/sentiment] add_t0 done 25s
+  [gpt2s/sentiment] clamp_t0 done 27s
+  [gpt2s/sentiment] add_t1 done 29s
+  [gpt2s/sentiment] clamp_t1 done 25s
+  [gpt2s/sentiment] add_t2 done 27s
+  [gpt2s/sentiment] clamp_t2 done 26s
+  target 0: mean add 0.849 clamp 0.876
+  target 1: mean add 0.906 clamp 0.925
+  target 2: mean add 0.954 clamp 0.939
+  [gpt2s/sentiment] own_t1 done 28s
+  [gpt2s/sentiment] shuf_t1 done 28s
+  [gpt2s/sentiment] rand_add done 29s
+  [gpt2s/sentiment] rand_clamp done 29s
+[gpt2s/sentiment] DONE 608s
+[gpt2s/sentiment_sae] calibrated targets [0.08 0.15 0.23] add [ 4.16  8.19 12.13] clamp [ 4.86  8.84 12.74] flags {'clamp_cannot_reach': [False, False, False]} 678s
+  [gpt2s/sentiment] base done 30s
+  [gpt2s/sentiment] add_t0 done 28s
+  [gpt2s/sentiment] clamp_t0 done 29s
+  [gpt2s/sentiment] add_t1 done 27s
+  [gpt2s/sentiment] clamp_t1 done 29s
+  [gpt2s/sentiment] add_t2 done 28s
+  [gpt2s/sentiment] clamp_t2 done 27s
+  target 0: mean add 0.722 clamp 0.697
+  target 1: mean add 0.742 clamp 0.752
+  target 2: mean add 0.765 clamp 0.747
+[gpt2s/sentiment_sae] DONE 989s

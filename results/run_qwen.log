@@ -1,0 +1,30 @@
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:41,  2.83it/s]
+Loading weights:  39%|███▉      | 114/290 [00:00<00:00, 325.51it/s]
+Loading weights:  62%|██████▏   | 180/290 [00:00<00:00, 364.62it/s]
+Loading weights:  81%|████████  | 235/290 [00:00<00:00, 343.80it/s]
+Loading weights:  97%|█████████▋| 281/290 [00:00<00:00, 331.39it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 308.71it/s]
+
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 104/104 [00:00<00:00, 1628.55it/s]
+Traceback (most recent call last):
+  File "<HOME>/resume-projects/add-vs-clamp/experiments/02_run_model.py", line 60, in <module>
+    jud, jx = judge_for(concept)
+              ^^^^^^^^^^^^^^^^^^
+  File "<HOME>/resume-projects/add-vs-clamp/experiments/02_run_model.py", line 37, in judge_for
+    judges[concept] = (Judge(concept), Judge("sentiment_x") if concept == "sentiment" else None)
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/resume-projects/add-vs-clamp/scoring/judges.py", line 18, in __init__
+    self.m = AutoModelForSequenceClassification.from_pretrained(p).eval()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/resume-projects/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/resume-projects/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4376, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/resume-projects/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 628, in _get_resolved_checkpoint_files
+    raise OSError(
+OSError: Error no file named model.safetensors, or pytorch_model.bin, found in directory <HOME>/.cache/huggingface/hub/models--cardiffnlp--twitter-roberta-base-sentiment-latest/snapshots/3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7.

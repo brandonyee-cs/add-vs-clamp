@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 165/292 [00:00<00:00, 1648.97it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1631.83it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 5934.42it/s]
+[gpt2m/formality] calibrated targets [1.06 2.11 3.17] add [1.45 3.22 5.57] clamp [1.   2.42 4.83] flags {'clamp_cannot_reach': [True, False, False]} 167s
+  [gpt2m/formality] base done 21s
+  [gpt2m/formality] add_t0 done 21s
+  [gpt2m/formality] clamp_t0 done 21s
+  [gpt2m/formality] add_t1 done 21s
+  [gpt2m/formality] clamp_t1 done 21s
+  [gpt2m/formality] add_t2 done 21s
+  [gpt2m/formality] clamp_t2 done 21s
+  target 0: mean add 0.560 clamp 0.548
+  target 1: mean add 0.623 clamp 0.614
+  target 2: mean add 0.658 clamp 0.659
+  [gpt2m/formality] own_t1 done 22s
+  [gpt2m/formality] shuf_t1 done 21s
+  [gpt2m/formality] rand_add done 21s
+  [gpt2m/formality] rand_clamp done 21s
+[gpt2m/formality] DONE 547s
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10563.54it/s]
+[gpt2m/sports] calibrated targets [0.87 1.75 2.62] add [1.75 2.83 3.93] clamp [1.   1.51 2.52] flags {'clamp_cannot_reach': [True, False, False]} 280s
+  [gpt2m/sports] base done 24s
+  [gpt2m/sports] add_t0 done 24s
+  [gpt2m/sports] clamp_t0 done 24s
+  [gpt2m/sports] add_t1 done 24s
+  [gpt2m/sports] clamp_t1 done 24s
+  [gpt2m/sports] add_t2 done 24s
+  [gpt2m/sports] clamp_t2 done 24s
+  target 0: mean add 0.238 clamp 0.253
+  target 1: mean add 0.352 clamp 0.311
+  [gpt2m/sports] clamp_c1 done 24s
+  target 1: corrected clamp level 1.67 -> mean 0.309
+  target 2: mean add 0.651 clamp 0.568
+  [gpt2m/sports] clamp_c2 done 24s
+  target 2: corrected clamp level 2.95 -> mean 0.674
+  [gpt2m/sports] own_t1 done 24s
+  [gpt2m/sports] shuf_t1 done 24s
+  [gpt2m/sports] rand_add done 24s
+  [gpt2m/sports] rand_clamp done 24s
+[gpt2m/sports] DONE 798s

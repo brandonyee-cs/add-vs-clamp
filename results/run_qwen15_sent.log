@@ -1,0 +1,42 @@
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:03<19:21,  3.45s/it]
+Loading weights:  72%|███████▏  | 243/338 [00:03<00:01, 84.18it/s]
+Loading weights:  81%|████████  | 274/338 [00:04<00:00, 70.22it/s]
+Loading weights:  87%|████████▋ | 293/338 [00:05<00:00, 56.08it/s]
+Loading weights:  90%|█████████ | 305/338 [00:06<00:00, 50.49it/s]
+Loading weights:  93%|█████████▎| 315/338 [00:06<00:00, 48.12it/s]
+Loading weights:  96%|█████████▋| 326/338 [00:06<00:00, 51.79it/s]
+Loading weights:  99%|█████████▉| 334/338 [00:06<00:00, 44.12it/s]
+Loading weights: 100%|██████████| 338/338 [00:06<00:00, 49.46it/s]
+
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 104/104 [00:00<00:00, 1654.13it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 18371.62it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: <HOME>/.cache/huggingface/hub/models--cardiffnlp--twitter-roberta-base-sentiment-latest/snapshots/3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[qwen15/sentiment] calibrated targets [0.67 1.33 2.  ] add [1.77 3.62 5.76] clamp [3.06 4.87 6.87] flags {'clamp_cannot_reach': [False, False, False]} 914s
+  [qwen15/sentiment] base done 373s
+  [qwen15/sentiment] prompting done 172s
+  [qwen15/sentiment] add_t0 done 169s
+  [qwen15/sentiment] clamp_t0 done 224s
+  [qwen15/sentiment] add_t1 done 274s
+  [qwen15/sentiment] clamp_t1 done 1402s
+  [qwen15/sentiment] add_t2 done 891s
+  [qwen15/sentiment] clamp_t2 done 444s
+  target 0: mean add 0.828 clamp 0.815
+  target 1: mean add 0.936 clamp 0.945
+  target 2: mean add 0.988 clamp 0.989
+  [qwen15/sentiment] own_t1 done 888s
+  [qwen15/sentiment] shuf_t1 done 269s
+  [qwen15/sentiment] rand_add done 166s
+  [qwen15/sentiment] rand_clamp done 163s
+[qwen15/sentiment] DONE 7067s

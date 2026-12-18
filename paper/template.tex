@@ -1,0 +1,87 @@
+% Clamping versus adding in activation steering. Single file; compile twice with pdflatex.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,float,longtable}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage[letterpaper,margin=27mm]{geometry}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.5em}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{okE}{HTML}{CFEBDD}
+\definecolor{okB}{HTML}{0072B2}
+\definecolor{okO}{HTML}{D55E00}
+\definecolor{okG}{HTML}{009E73}
+\definecolor{okD}{HTML}{D55E00}
+\definecolor{okL}{HTML}{0072B2}
+\definecolor{okV}{HTML}{CC79A7}
+\tikzset{
+  model/.style    = {ForestGreen!70!black, very thick},
+  modelfill/.style= {ForestGreen!18},
+  real/.style     = {BurntOrange, thick},
+  realpt/.style   = {BurntOrange, fill=BurntOrange},
+  base/.style     = {NavyBlue, thick},
+  basept/.style   = {NavyBlue, fill=NavyBlue},
+  shock/.style    = {red!80!black, fill=red!80!black},
+  ghost/.style    = {gray!55, thin},
+  box/.style      = {draw, rounded corners=2pt, inner sep=4pt, align=center, font=\small, minimum height=9mm},
+}
+\newcommand{\fig}[2]{%
+  \par\medskip
+  \begin{center}\begin{minipage}{\linewidth}\centering
+  #1\captionof{figure}{#2}\end{minipage}\end{center}\par\medskip}
+%%NUMBERS%%
+\title{\textbf{Does Clamping Make Steering More Reliable?}\\[4pt]
+\large A matched-mean test of per-prompt spread in activation steering, and why saturated scores cannot settle it}
+\author{Brandon Yee\thanks{Boston University.}}
+\date{}
+\begin{document}
+\vspace*{-3.5em}
+{\let\newpage\relax\maketitle}
+\vspace{-3.2em}
+\begin{abstract}
+%%ABSTRACT%%
+\end{abstract}
+
+\section{The question}\label{sec:question}
+%%S1%%
+
+\section{Setup}\label{sec:system}
+%%S2%%
+
+\section{A test that failed first}\label{sec:kill}
+%%S3%%
+
+\section{The matched-mean comparison}\label{sec:main}
+%%S4%%
+
+\section{Controls that separate targeting from strength}\label{sec:ctrl}
+%%S5%%
+
+\section{What explains the spread}\label{sec:why}
+%%S6%%
+
+\section{Side effects and sampling noise}\label{sec:side}
+%%S7%%
+
+\section{Related work}\label{sec:related}
+%%S8%%
+
+\section{Limits}\label{sec:limits}
+%%S9%%
+
+\section{Conclusion}
+%%S10%%
+
+\begin{thebibliography}{99}\small
+%%BIB%%
+\end{thebibliography}
+\end{document}

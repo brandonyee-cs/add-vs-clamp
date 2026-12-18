@@ -1,0 +1,43 @@
+{
+ "hardware": {
+  "cpu": "AMD EPYC 7B12",
+  "logical_cpus": 12,
+  "threads": 6,
+  "torch": "2.15.0+cpu",
+  "python": "3.12.16",
+  "platform": "Linux-6.12.121+deb13-cloud-amd64-x86_64-with-glibc2.41"
+ },
+ "qwen": {
+  "tok_per_s": 23.98711122209493,
+  "wall": 42.689592361450195,
+  "sample": [
+   "a few years of trying to get into the school system i realized that it was not possible for me . i had been accepted by a private school in canada and",
+   "system, and he is not able to get enough rest. He has been feeling very tired lately.\n\nWhat is the next sentence?\nOptions are:\n (A).",
+   "of a flower, and the y potion gives the slowly named blossom. If you combine them in any order, how many different combinations can be made? To determine",
+   "conversation, the man said that he had been in a car accident and was now in a hospital. The woman asked him what happened to his leg. He replied",
+   "well\n\nDoes it follow that  everything you do goes well? Let's be accurate as possible and think step-by-step. To determine whether the statement \"Everything",
+   "reason to use a database. it's because you can store data in a database and then retrieve that data from the database at any time, without having to worry"
+  ]
+ },
+ "qwen_chat_sample": [
+  "... the pandemic and the uncertainty it brought to our lives, I've always dreamt of attending Canne's. The experience has been both exhilarating and hum",
+  "... pumping a lot of energy into his work and life. He's constantly pushing himself to achieve more, often at the expense of rest and relaxation. His dedication",
+  "the x potion, when consumed, grants the quick-blooming flower that blooms in just one day. This enchantment is said to be highly sought after among",
+  "( w ) hile long on amiable, I've been reflecting on the journey we've shared together. Our paths have intersected in many ways, but",
+  "it \"s\" everything you do not go to extremes or take unnecessary risks. It's about being mindful of your actions and making choices that align with what is",
+  "there's really only one good solution to the problem you're facing. it's important to approach challenges with a positive mindset and a willingness to learn from your experiences"
+ ],
+ "qwen_raw_empty_frac": 0.0,
+ "gpt2m": {
+  "tok_per_s": 38.37595283547868,
+  "wall": 26.68337655067444,
+  "sample": [
+   "seeing the amazing work of the team at the festival , I decided to give it a go. I am so glad I did! I am so glad I did",
+   "body.\n\nJuan Carlos L\u00f3pez ... lighting technician: ILM\n\nJuan Carlos L\u00f3pez ... lighting technician: ILM",
+   ", which is a very useful item for the player to use.\n\nThe x potion gives the quickly named blossom, which is a very useful item for",
+   "terms, and the latter is the only one that can be used to describe the relationship between the two.\n\nThe first thing to note is that the term",
+   "to the bathroom.\n\nThe only thing you need to do is to use the toilet.\n\nIf you're not sure how to use the toilet,",
+   "thing about this game.\n\nThe game is a bit of a mess. It's not a bad game, but it's not a great game either."
+  ]
+ }
+}

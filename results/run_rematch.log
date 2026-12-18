@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 127/292 [00:00<00:00, 1250.14it/s]Loading weights:  87%|████████▋ | 253/292 [00:00<00:00, 1133.21it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1212.28it/s]
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 4274.87it/s]
+  [gpt2m/sentiment] clamp_d0 done 52s
+[gpt2m_sentiment] target 0 clamp_d0 level 1.50 mean 0.735 (add 0.737)
+[gpt2m_sentiment] saved
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 4950.83it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 27878.81it/s]
+  [gpt2m/sports] clamp_d1 done 23s
+[gpt2m_sports] target 1 clamp_d1 level 1.80 mean 0.359 (add 0.352)
+[gpt2m_sports] saved
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<10:19,  2.14s/it]Loading weights:  34%|███▍      | 99/290 [00:02<00:03, 58.99it/s]Loading weights:  46%|████▌     | 133/290 [00:02<00:02, 69.14it/s]Loading weights:  54%|█████▍    | 157/290 [00:02<00:01, 73.70it/s]Loading weights:  60%|██████    | 175/290 [00:03<00:01, 72.20it/s]Loading weights:  66%|██████▌   | 191/290 [00:03<00:01, 78.38it/s]Loading weights:  70%|███████   | 204/290 [00:03<00:01, 83.18it/s]Loading weights:  75%|███████▍  | 217/290 [00:03<00:00, 86.21it/s]Loading weights:  79%|███████▉  | 229/290 [00:03<00:00, 89.25it/s]Loading weights:  83%|████████▎ | 241/290 [00:03<00:00, 84.99it/s]Loading weights:  87%|████████▋ | 251/290 [00:03<00:00, 86.47it/s]Loading weights:  90%|█████████ | 261/290 [00:04<00:00, 84.55it/s]Loading weights:  93%|█████████▎| 271/290 [00:04<00:00, 81.88it/s]Loading weights:  97%|█████████▋| 280/290 [00:04<00:00, 76.52it/s]Loading weights: 100%|██████████| 290/290 [00:04<00:00, 66.76it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 18622.41it/s]
+  [qwen/sports] clamp_d0 done 25s
+[qwen_sports] target 0 clamp_d0 level 0.73 mean 0.226 (add 0.275)
+  [qwen/sports] clamp_e0 done 31s
+[qwen_sports] target 0 clamp_e0 level 0.93 mean 0.274 (add 0.275)
+  [qwen/sports] clamp_d1 done 26s
+[qwen_sports] target 1 clamp_d1 level 1.54 mean 0.429 (add 0.444)
+  [qwen/sports] clamp_d2 done 25s
+[qwen_sports] target 2 clamp_d2 level 30.58 mean 0.055 (add 0.756)
+  [qwen/sports] clamp_e2 done 25s
+[qwen_sports] target 2 clamp_e2 level 30.58 mean 0.055 (add 0.756)
+[qwen_sports] saved

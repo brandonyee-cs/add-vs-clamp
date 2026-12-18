@@ -1,0 +1,39 @@
+
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]
+Loading weights:  42%|████▏     | 123/292 [00:00<00:00, 1226.39it/s]
+Loading weights:  88%|████████▊ | 256/292 [00:00<00:00, 1268.58it/s]
+Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1311.51it/s]
+
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+Loading weights:  38%|███▊      | 40/104 [00:00<00:00, 399.84it/s]
+Loading weights:  92%|█████████▏| 96/104 [00:00<00:00, 487.59it/s]
+Loading weights: 100%|██████████| 104/104 [00:00<00:00, 511.62it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15394.89it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: <HOME>/.cache/huggingface/hub/models--cardiffnlp--twitter-roberta-base-sentiment-latest/snapshots/3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[gpt2m/sentiment] calibrated targets [0.33 0.66 0.99] add [1.14 2.36 3.92] clamp [1.97 2.96 4.39] flags {'clamp_cannot_reach': [False, False, False]} 905s
+  [gpt2m/sentiment] base done 343s
+  [gpt2m/sentiment] add_t0 done 233s
+  [gpt2m/sentiment] clamp_t0 done 124s
+  [gpt2m/sentiment] add_t1 done 113s
+  [gpt2m/sentiment] clamp_t1 done 116s
+  [gpt2m/sentiment] add_t2 done 558s
+  [gpt2m/sentiment] clamp_t2 done 453s
+  target 0: mean add 0.737 clamp 0.796
+  [gpt2m/sentiment] clamp_c0 done 79s
+  target 0: corrected clamp level 1.02 -> mean 0.677
+  target 1: mean add 0.883 clamp 0.855
+  target 2: mean add 0.942 clamp 0.945
+  [gpt2m/sentiment] own_t1 done 94s
+  [gpt2m/sentiment] shuf_t1 done 84s
+  [gpt2m/sentiment] rand_add done 87s
+  [gpt2m/sentiment] rand_clamp done 89s
+[gpt2m/sentiment] DONE 3784s

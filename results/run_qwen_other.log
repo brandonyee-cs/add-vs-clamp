@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<10:57,  2.28s/it]Loading weights:  39%|███▊      | 112/290 [00:02<00:02, 64.64it/s]Loading weights:  56%|█████▌    | 161/290 [00:02<00:01, 73.87it/s]Loading weights:  66%|██████▌   | 192/290 [00:03<00:01, 80.42it/s]Loading weights:  74%|███████▍  | 215/290 [00:03<00:00, 81.53it/s]Loading weights:  80%|████████  | 233/290 [00:03<00:00, 79.25it/s]Loading weights:  86%|████████▌ | 248/290 [00:03<00:00, 84.22it/s]Loading weights:  90%|█████████ | 262/290 [00:04<00:00, 83.51it/s]Loading weights:  94%|█████████▍| 274/290 [00:04<00:00, 87.00it/s]Loading weights:  99%|█████████▊| 286/290 [00:04<00:00, 85.72it/s]Loading weights: 100%|██████████| 290/290 [00:04<00:00, 67.48it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/201 [00:00<00:00, 375.65it/s]Loading weights:  38%|███▊      | 76/201 [00:00<00:00, 305.42it/s]Loading weights:  54%|█████▎    | 108/201 [00:00<00:00, 305.01it/s]Loading weights:  73%|███████▎  | 146/201 [00:00<00:00, 318.78it/s]Loading weights:  94%|█████████▍| 189/201 [00:00<00:00, 348.99it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 354.69it/s]
+[qwen/formality] calibrated targets [1.02 2.04 3.06] add [1.26 2.61 4.15] clamp [16.    1.32  2.79] flags {'clamp_cannot_reach': [True, False, False]} 834s
+  [qwen/formality] base done 316s
+  [qwen/formality] prompting done 207s
+  [qwen/formality] add_t0 done 486s
+  [qwen/formality] clamp_t0 done 558s
+  [qwen/formality] add_t1 done 57s
+  [qwen/formality] clamp_t1 done 45s
+  [qwen/formality] add_t2 done 30s
+  [qwen/formality] clamp_t2 done 28s
+  target 0: mean add 0.695 clamp 0.873
+  [qwen/formality] clamp_c0 done 30s
+  target 0: corrected clamp level 1.50 -> mean 0.679
+  target 1: mean add 0.704 clamp 0.693
+  target 2: mean add 0.728 clamp 0.708
+  [qwen/formality] own_t1 done 65s
+  [qwen/formality] shuf_t1 done 45s
+  [qwen/formality] rand_add done 57s
+  [qwen/formality] rand_clamp done 57s
+[qwen/formality] DONE 3124s
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13010.11it/s]
+[qwen/sports] calibrated targets [1.19 2.39 3.58] add [1.45 2.58 3.8 ] clamp [16.    1.5   2.68] flags {'clamp_cannot_reach': [True, False, False]} 302s
+  [qwen/sports] base done 30s
+  [qwen/sports] prompting done 36s
+  [qwen/sports] add_t0 done 33s
+  [qwen/sports] clamp_t0 done 36s
+  [qwen/sports] add_t1 done 32s
+  [qwen/sports] clamp_t1 done 30s
+  [qwen/sports] add_t2 done 29s
+  [qwen/sports] clamp_t2 done 32s
+  target 0: mean add 0.275 clamp 0.499
+  [qwen/sports] clamp_c0 done 32s
+  target 0: corrected clamp level 40.00 -> mean 0.025
+  target 1: mean add 0.444 clamp 0.414
+  [qwen/sports] clamp_c1 done 31s
+  target 1: corrected clamp level 1.62 -> mean 0.504
+  target 2: mean add 0.756 clamp 0.706
+  [qwen/sports] clamp_c2 done 30s
+  target 2: corrected clamp level 0.00 -> mean 0.141
+  [qwen/sports] own_t1 done 30s
+  [qwen/sports] shuf_t1 done 31s
+  [qwen/sports] rand_add done 31s
+  [qwen/sports] rand_clamp done 31s
+[qwen/sports] DONE 1078s
