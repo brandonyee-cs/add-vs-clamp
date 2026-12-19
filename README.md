@@ -39,6 +39,6 @@ paper/        main.tex, figure.md, template, generated numbers.json
 
 ## Status
 
-Technical report, not peer reviewed. The numbers in the paper are exploratory outputs of the scripts in this repository, not final numbers from a locked evaluation run. The paper's null is weak for most cells because the judge scores are nearly binary (see the paper), so read it as a design lesson about matched-mean spread tests and not as evidence about steering in general. A DOI badge will be added here once the release is archived on Zenodo.
+Technical report, not peer reviewed. The numbers in the paper are exploratory outputs of the scripts in this repository, not final numbers from a locked evaluation run. The paper's null is weak for most cells because the judge scores are nearly binary (see the paper), so read it as a design lesson about matched-mean spread tests and not as evidence about steering in general. Archived on Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25401733.svg)](https://doi.org/10.5281/zenodo.25401733) (concept DOI, resolves to the latest version).
 
 Local paths in logs and result files are shown as `<HOME>`. Model weights are not included; `steer/common.py` pins the revisions to download.

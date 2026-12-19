@@ -7,5 +7,6 @@ authors:
     given-names: Brandon
     affiliation: Boston University
 repository-code: "https://github.com/brandonyee-cs/add-vs-clamp"
+doi: 10.5281/zenodo.25401733
 license: MIT
 abstract: "Technical report (not peer reviewed): a matched-mean comparison of add and clamp steering. The null is weak in most cells because judge scores are nearly binary."
