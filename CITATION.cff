@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Does clamping make steering more reliable? A matched-mean test of per-prompt spread in activation steering, and why saturated scores cannot settle it"
+type: software
+authors:
+  - family-names: Yee
+    given-names: Brandon
+    affiliation: Boston University
+repository-code: "https://github.com/brandonyee-cs/add-vs-clamp"
+license: MIT
+abstract: "Technical report (not peer reviewed): a matched-mean comparison of add and clamp steering. The null is weak in most cells because judge scores are nearly binary."

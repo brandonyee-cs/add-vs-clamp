@@ -74,7 +74,7 @@ def main():
             for i_ in range(3):
                 a_ = run(cells[cn_], f"add_t{i_}")
                 if a_ is not None and "q_x" in a_:
-                    cjs.append(share(np.array(a_["q_x"])))
+                    cjs.append(min(share(np.array(a_["q_x"])), share(np.array(run(cells[cn_], cells[cn_]["final_clamp"][str(i_)][0])["q_x"]))) if run(cells[cn_], cells[cn_]["final_clamp"][str(i_)][0]) is not None and "q_x" in run(cells[cn_], cells[cn_]["final_clamp"][str(i_)][0]) else share(np.array(a_["q_x"])))
     N["cj_sat_lo"], N["cj_sat_hi"] = f(min(cjs) * 100, 0), f(max(cjs) * 100, 0)
     N["form_qwen_p"] = ", ".join(f(r_["perm_two"], 2) for r_ in form_ if r_["cell"].startswith("qwen"))
     N["form_qwen_lo"] = f(form_[0]["ratio_lo"]) if form_[0]["cell"].startswith("qwen") else ""
@@ -90,6 +90,47 @@ def main():
     w_ = {k: 1 / np.mean(v) ** 2 for k, v in byc.items()}
     N["w_sae"] = f"{100 * w_['gpt2s_sentiment_sae'] / sum(w_.values()):.0f}"
     N["w_top3"] = f"{100 * sum(sorted(w_.values())[-3:]) / sum(w_.values()):.0f}"
+    # outcome as the change from the unsteered score, per row
+    from scoring.stats import paired_perm_ratio
+    for r_ in prim:
+        c_ = cells[r_["cell"]]
+        qb_ = np.array(run(c_, "base")["q"]); qa_ = np.array(run(c_, f"add_t{r_['target']}")["q"]); qc_ = np.array(run(c_, r_["clamp_name"])["q"])
+        r_["chg_ratio"] = float(np.std(qc_ - qb_, ddof=1) / np.std(qa_ - qb_, ddof=1))
+        r_["chg_p"] = paired_perm_ratio(qc_ - qb_, qa_ - qb_)[2]
+    for r_, x in zip(prim, holm([r_["chg_p"] for r_ in prim])):
+        r_["chg_holm"] = float(x)
+    chg_all = [r_["chg_ratio"] for r_ in prim]
+    N["chg_med"] = f(float(np.median(chg_all)))
+    N["chg_lt1"] = str(sum(x < 1 for x in chg_all))
+    N["chg_switch"] = str(sum((r_["chg_ratio"] < 1) != (r_["ratio"] < 1) for r_ in prim))
+    N["chg_holm_min"] = f(min(r_["chg_holm"] for r_ in prim), 2)
+    N["chg_lo"], N["chg_hi"] = f(min(chg_all)), f(max(chg_all))
+    # logit-difference calibration sweeps (first 100 prompts, per-prompt next-token effect), interpolated at the stored targets
+    def lvl_for_mean(rows_, target):
+        lv = np.array([x["level"] for x in rows_]); mn = np.maximum.accumulate(np.array([x["mean"] for x in rows_]))
+        if target > mn[-1] or target < mn[0]:
+            return None
+        return float(np.interp(target, mn, lv))
+    def sd_at(rows_, level):
+        return float(np.interp(level, [x["level"] for x in rows_], [x["std"] for x in rows_]))
+    lg_rows, lg_by_t, lg_all = [], {0: [], 1: [], 2: []}, []
+    for cname_ in order:
+        if cname_ not in cells or cname_ == "gpt2s_sentiment":
+            continue
+        c_ = cells[cname_]; sw_ = c_["sweep"]; cs = []
+        for i_, t_ in enumerate(c_["targets_logit"]):
+            ka_, kc_ = ("sae_add", "sae_clamp") if "sae_add" in sw_ else ("add", "clamp")
+            la_, lc_ = lvl_for_mean(sw_[ka_], t_), lvl_for_mean(sw_[kc_], t_)
+            if la_ is None or lc_ is None:
+                cs.append("n/a"); continue
+            rr_ = sd_at(sw_[kc_], lc_) / sd_at(sw_[ka_], la_)
+            cs.append(f(rr_)); lg_by_t[i_].append(rr_); lg_all.append(rr_)
+        lg_rows.append(f"{mp.NICE[cname_]} & " + " & ".join(cs) + " \\\\")
+    F["table_logit"] = "\n".join(lg_rows)
+    N["logit_n_eval"], N["logit_n_gt1"] = str(len(lg_all)), str(sum(x > 1 for x in lg_all))
+    N["logit_near1"] = str(sum(abs(x - 1) <= 0.03 for x in lg_all))
+    for i_, k_ in enumerate(("25", "50", "75")):
+        N[f"logit_med{k_}"] = f(float(np.median(lg_by_t[i_]))) if lg_by_t[i_] else "n/a"
     N["n_cells"] = str(len({r["cell"] for r in rows if r["cell"] != "gpt2s_sentiment"}))
     N["n_prim"] = str(len(prim))
     N["n_unmatched"] = str(len([r for r in rows if not r["matched"]]))
@@ -108,7 +149,7 @@ def main():
     for r in rows:
         p = r.get("p_holm")
         ps = f"{p:.2f}" if p is not None else f"[{r['perm_two']:.2f}]"
-        lines.append(f"{mp.NICE[r['cell']]} & {mp.TG[r['target']]} & {f(r['mean_add'])} & {f(r['mean_clamp'])} & {f(r['std_add'], 3)} & {f(r['std_clamp'], 3)} & {f(r['ratio'])} ({f(r['ratio_lo'])}, {f(r['ratio_hi'])}){'$^{\\dagger}$' if r['clamp_name'][6] in 'de' else ''} & {ps} \\\\")
+        lines.append(f"{mp.NICE[r['cell']]} & {mp.TG[r['target']]} & {f(r['mean_add'])} & {f(r['mean_clamp'])} & {f(r['std_add'], 3)} & {f(r['std_clamp'], 3)} & {f(r['ratio'])} ({f(r['ratio_lo'])}, {f(r['ratio_hi'])}){'$^{\\dagger}$' if r['clamp_name'][6] in 'de' else ''} & {f(r['chg_ratio']) if 'chg_ratio' in r else chr(8211)} & {ps} \\\\")
     F["table_main"] = "\n".join(lines)
     kt = json.loads((ROOT / "results" / "killtest.json").read_text())["layers"]["12"]
     F["table_kill"] = "\n".join(f"{f(t['target'])} & {f(t['std_add'], 3)} & {f(t['std_clamp'], 3)} & {f(t['ratio'])} & {f(t['r_p_e'], 3)} \\\\" for t in kt["targets"])

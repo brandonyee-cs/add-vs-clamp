@@ -2,10 +2,11 @@ ABSTRACT = r"""
 Activation steering is offered as a way to enforce a policy on a language model at inference time, which makes the spread of its effect across prompts as important as its average.
 We ask whether replacing an added steering vector with a clamp, which sets each prompt's projection on the concept direction to a fixed value, narrows that spread at the same average effect.
 A first test on Qwen2.5-0.5B failed the hypothesis that the clamp narrows the spread, and we ran the full comparison anyway on @@n_cells@@ cells, with up to three matched average effects each.
-The clamp-to-add ratio of spreads ranged from @@ratio_lo@@ to @@ratio_hi@@ and no difference survived correction for multiple comparisons, and the pooled ratio was @@pool_ratio@@, an estimate that is carried by saturated cells: one cell carries @@w_sae@@ percent of its weight, and pooling only the two formality cells gives @@pool_form@@ with an interval of @@pool_form_lo@@ to @@pool_form_hi@@.
+The clamp-to-add ratio of the spread of final compliance ranged from @@ratio_lo@@ to @@ratio_hi@@ in the matched rows, and no difference survived correction for multiple comparisons.
 That null says little about steering by itself, because in @@n_sat@@ of the @@n_prim@@ matched rows at least @@sat_thr@@ percent of the judge scores lie below 0.1 or above 0.9. For scores that close to binary the mean largely fixes the spread, so matching the mean leaves little room for a difference in spread.
-The only cells with continuous scores, the two formality cells, give ratios of @@form_qwen@@ for Qwen and @@form_gpt@@ for GPT-2 medium, each from 100 prompts. On the logit difference of the first test the clamp's spread was larger than the add's at all three effects, by ratios of 1.92, 1.18 and 1.01.
-At those three effects the spread of the additive effect on Qwen sentiment was about 0.6 of its mean.
+Scoring each prompt by its change from the unsteered score instead of its final score moves the median ratio to @@chg_med@@ and switches @@chg_switch@@ of the @@n_prim@@ rows to the other side of one, again with no row surviving correction.
+On the logit difference of the first test, the one outcome that is not saturated, the clamp's spread was larger than the add's at all three matched effects (1.92, 1.18 and 1.01), and the stored calibration sweeps of all eight cells, an exploratory next-token measure without intervals, give a larger spread for the clamp at @@logit_n_gt1@@ of @@logit_n_eval@@ evaluable targets, @@logit_near1@@ of them within 0.03 of one.
+We therefore find no evidence that a clamp narrows the spread of steering across prompts. Whether it widens the spread at weak effects is suggested by next-token effects in a few sentiment cells and is not supported by the generated-text scores at the weakest target, and the data cannot establish equal spread.
 """
 
 S1 = r"""
@@ -19,8 +20,8 @@ The short answer is that no cell shows a narrower clamp after correction, and th
 
 The reason to expect a difference is simple.
 An added vector moves every prompt by the same amount, so a prompt that starts far from the target stays far from it, while a clamp sends every prompt to the same point.
-If the starting position explains a share $R^2$ of the variance of the additive effect, and behavior depends on the position after the edit, the clamp should leave a fraction $\sqrt{1-R^2}$ of the additive spread.
-We state this as a prediction before the generation runs of the main comparison, after the day-one test, and test it in Sections~\ref{sec:kill} to~\ref{sec:why}.
+If the starting position explains a share $R^2$ of the variance of the additive effect, and behavior depends on the position after the edit, then a regression view suggests that the clamp should leave a fraction $\sqrt{1-R^2}$ of the additive spread; this is a heuristic and not a derivation, and Section~\ref{sec:why} shows when it fails.
+We state this heuristic here and test it in Sections~\ref{sec:kill} to~\ref{sec:why}.
 """
 
 S2 = r"""
@@ -33,7 +34,7 @@ The two edits act on every token except the first, during the prompt and at each
 An \emph{add} of strength $a$ sets $h'=h+a\sigma u$, and a \emph{clamp} to level $k$ sets $h'=h+(k\sigma-p)u$, so that the projection of every edited token is exactly $k\sigma$.
 For the sparse autoencoder the add moves the decoder direction of one feature by $a$ times that feature's standard deviation, and the clamp sets the feature's activation to $k$ times it while keeping the reconstruction error.
 The feature is the one with the largest standardized difference between the two contrast sets among those active on at least 5 percent of their tokens.
-Unit tests check that a clamp produces the stated projection to $3\times10^{-6}$, that an add of zero changes nothing, that padding and the first token are untouched, and that a single prompt and a padded batch agree.
+Unit tests check that a clamp produces the stated projection (a measured error of about $3\times10^{-6}$ against an asserted tolerance of $10^{-4}$), that an add of zero changes nothing, that padding and the first token are untouched, and that a single prompt and a padded batch agree.
 
 Each cell uses 200 prompts for the sentiment cells, including the sparse-autoencoder cell, and 100 for the formality and sports cells, taken from held-out data and cut to their first 6 to 10 words, with 32 greedy new tokens (24 in the 100-prompt cells).
 Three target average effects are fixed before generation as 25, 50 and 75 percent of the largest mean effect of the add on a logit difference between concept and opposite words, among strengths whose KL divergence from the unsteered model on neutral text stays below one nat.
@@ -108,6 +109,10 @@ The weights follow the bootstrap standard errors, so the sparse-autoencoder cell
 The pooling also treats cells as independent although the four sentiment cells share their prompts and so do the two formality cells and the two sports cells.
 We therefore do not claim that the data rule out a modest reduction.
 
+The pooled estimate and the rows above all use the final score as the outcome, whereas the first test used the change that an edit makes to each prompt.
+The last-but-one column of Table~\ref{tab:main} gives the ratio of the spread of the change from the unsteered score, $\mathrm{SD}(C-B)/\mathrm{SD}(A-B)$ for the clamp $C$, the add $A$ and the unsteered score $B$.
+It has a median of @@chg_med@@, only @@chg_lt1@@ of @@n_prim@@ rows below one against @@n_lt1@@ for the final score, and @@chg_switch@@ rows on the other side of one; the smallest Holm-adjusted p-value is @@chg_holm_min@@.
+Which outcome answers the question of consistency depends on whether a deployer cares about where a prompt ends or how far the edit moves it, and neither outcome shows a narrower clamp.
 The larger problem is the score itself.
 The Qwen 1.5B top target has an interval that spans almost the whole range of ratios, because nearly all of its scores lie above 0.9 and bootstrap draws with almost no spread inflate the ratio.
 In @@n_sat@@ of the @@n_prim@@ matched rows at least @@sat_thr@@ percent of the judge scores of both arms lie below 0.1 or above 0.9, so the score is close to a yes or no per prompt (the other @@n_unsat@@ rows, all formality rows, have at most @@unsat_max@@ percent, so any threshold between those two values gives the same count), and the standard deviation of such a score is set by its mean.
@@ -119,15 +124,15 @@ The formality cells are the exception, and their ratios of @@form_qwen@@ for Qwe
 The sparse-autoencoder cell is the version that matches how feature-level control is deployed.
 Its ratios are listed in the last rows of the table and lie within a few percent of one, but the add moves its mean compliance only from @@sae_base@@ to between @@sae_add_lo@@ and @@sae_add_hi@@ at a KL divergence of at most @@sae_kl_hi@@ nats, so this cell says little about spread, and there is the further caveat that the encoder direction that a feature reads and the decoder direction that it writes differ, so a clamp on the feature does not fix the projection on any single direction.
 
-{\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}lrrrrrr@{}}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}lrrrrrrr@{}}
 \caption{Matched-mean comparison of add and clamp on generated text. Compliance is the judge probability of the target pole; spreads are standard deviations over prompts. The $p$-value is the two-sided paired permutation test, Holm-adjusted over the matched rows and unadjusted (in brackets) otherwise. The rows for GPT-2 small with the plain direction are a reference and are outside the family. A dagger marks a row whose clamp level came from the second or third correction, which we added after seeing the first results.}\label{tab:main}\\
 \toprule
-Cell & Target & Mean add & Mean clamp & Spread add & Spread clamp & Ratio (95\% CI) & $p$ (Holm)\\
+Cell & Target & Mean add & Mean clamp & Spread add & Spread clamp & Ratio (95\% CI) & Ratio of changes & $p$ (Holm)\\
 \midrule
 \endfirsthead
 \toprule
-Cell & Target & Mean add & Mean clamp & Spread add & Spread clamp & Ratio (95\% CI) & $p$ (Holm)\\
+Cell & Target & Mean add & Mean clamp & Spread add & Spread clamp & Ratio (95\% CI) & Ratio of changes & $p$ (Holm)\\
 \midrule
 \endhead
 @@table_main@@
@@ -177,6 +182,7 @@ We looked for what does explain a prompt's response, on the 200 Qwen sentiment p
 The starting projection at the last prompt token explains @@r2_last@@ of the variance of the additive effect, and the mean projection over the prompt tokens explains @@r2_mean@@ as well, so where a prompt starts on the concept direction does not predict how far the add moves it.
 The prompt's baseline logit difference, which is a measure of where it starts in output space, explains @@r2_ld@@ (Spearman correlation @@sp_ld@@), and the two together explain @@r2_both@@.
 Most of the variance is left over: the effect behaves as a gain that differs between prompts for reasons that none of these simple quantities captures.
+A per-prompt gain also shows why the regression argument of the introduction can fail. If the response of prompt $i$ is $g_i x$ at a displacement $x$, with a gain $g_i$ independent of the starting projection $p_i$, then an add of $a$ and a clamp to $k=a+\mathbb{E}[p]$ have the same mean effect and an additive $R^2$ of zero, but the clamp's effect $g_i(k-p_i)$ has a variance larger by about $\mathbb{E}[g^2]\mathrm{Var}(p)$, so variable corrections alone can make the clamp wider at weak effects, as Figure~\ref{fig:front} shows.
 
 The coefficient of variation of the additive effect is @@cv_add@@ at the three targets, which is the constant ratio of spread to mean seen in Figure~\ref{fig:front}.
 Figure~\ref{fig:scatter} shows the same fact on generated text: compliance after either edit is only weakly related to the starting projection, with a correlation of @@r_pe_add@@ under the add.
@@ -190,6 +196,21 @@ Figure~\ref{fig:scatter} shows the same fact on generated text: compliance after
 \addplot[only marks,mark=*,mark size=0.7pt,color=okG] coordinates {@@sc_clamp@@};
 \end{groupplot}
 \end{tikzpicture}}{Compliance of each of the 200 Qwen sentiment prompts at the middle target against the prompt's starting projection on the concept direction at its last token, for the add (left) and the clamp (right).\label{fig:scatter}}
+
+The logit difference is the one outcome that is not saturated, and every cell stored a calibration sweep of it on its first 100 prompts, with the per-prompt effect of each form at each strength.
+Interpolating those sweeps to the strengths that reach each cell's target effects gives the ratios of Table~\ref{tab:logit}: the clamp's spread is larger than the add's at @@logit_n_gt1@@ of the @@logit_n_eval@@ targets that both forms reach, with medians of @@logit_med25@@, @@logit_med50@@ and @@logit_med75@@ at the three targets.
+These are exploratory numbers from the calibration prompts, they measure the next-token effect and not generated text, and they have no intervals; the matched generated runs above are the confirmatory part of the design.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrr@{}}
+\toprule
+Cell & 25\% target & 50\% target & 75\% target\\
+\midrule
+@@table_logit@@
+\bottomrule
+\end{tabularx}
+\caption{Clamp-to-add ratio of the spread of the per-prompt logit effect, from the stored calibration sweeps, interpolated at the strengths that reach each target mean effect; n/a marks a target that the clamp cannot reach, and ratios within 0.03 of one are counted as ties in the text.}\label{tab:logit}
+\end{table}
 
 Two further checks on the prediction could have rescued it, and neither did.
 Clamping a four-dimensional subspace spanned by the leading directions of the contrast pairs, instead of one direction, gave a spread @@sub_ratio@@ times the add's at the three targets on the logit difference, so fixing more of the starting position made the spread larger.
@@ -246,7 +267,8 @@ A deployer sees the sum, and under sampling the within-prompt part dominates in 
 
 S8 = r"""
 The variability of additive steering across inputs, and the finding that it tracks how coherent the activation differences are, come from \cite{tan2024} and \cite{braun2025}.
-Clamping to a fixed value along a direction, with an offset, is the edit used for refusal in \cite{ace}, and the appendix of \cite{bao2026} analyses the clamp for trained steering vectors, with scaling rules similar to the add in the infinite-width limit and score grids for both forms; its remark that steering vector techniques differ little in variance concerns variance across seeds and not across prompts.
+Clamping to a fixed value along a direction, with an offset, is the edit used for refusal in \cite{ace}, and the appendix of \cite{bao2026} analyses the clamp for trained steering vectors, with scaling rules similar to the add in the infinite-width limit and score grids for both forms; its remark that steering vector techniques differ little in variance concerns variance across seeds and concepts and not across prompts.
+Both operators are defined side by side in \cite{bao2602}, a baseline-relative change in likelihood is used to evaluate steering in \cite{pres2024}, and a study of tool-call steering compares groups of prompts at matched overall rates and reports a group gap in call rate and not a spread across prompts \cite{chen2026}.
 To our knowledge no earlier study reports the spread of the effect at a matched mean for the two forms, and our contribution is that test, an argument for its size, and a result that is mostly a warning about saturated outcome scores.
 The direction comes from the difference of means used in contrastive activation addition \cite{caa}, and the add itself is the activation addition of \cite{turner2023}; evaluation of steering against simple baselines is in \cite{axbench}, whose appendix reports that clamping a sparse-autoencoder feature is on average worse than adding it on concept-steering tasks.
 """
@@ -257,16 +279,19 @@ Each cell uses one layer, and the layer scan covers only the logit metric.
 Judges are automatic classifiers trained on other text, so compliance is a proxy, and the formality judge moved only a few points under steering, which leaves that cell with little signal.
 Continuations are 24 to 32 tokens long, and the number of prompts is 100 in half of the cells, which limits the power to detect a ratio near 0.9.
 The sparse-autoencoder result rests on one feature in one model, and that cell carries the largest weight in the pooled estimate.
-Most judge scores are close to zero or one, which leaves little room for a spread difference once the means match, and an unsaturated outcome measured on the same prompts would be the experiment that settles the question; we ran the logit metric only in the first test, in one cell, and have not run it elsewhere; the second judge of the sentiment cells is also partly saturated, with @@cj_sat_lo@@ to @@cj_sat_hi@@ percent of its scores outside 0.1 to 0.9.
-The cells share prompts, so the pooled interval is too narrow.
+Most judge scores are close to zero or one, which leaves little room for a spread difference once the means match, and an unsaturated outcome measured on the same prompts would be the experiment that settles the question; we measured the logit difference in the first test and in the calibration sweeps of every cell, which are next-token effects on 100 or 200 prompts and not generated text, and we have not run an unsaturated outcome on generated text; the second judge of the sentiment cells is also partly saturated, with @@cj_sat_lo@@ to @@cj_sat_hi@@ percent of its scores outside 0.1 to 0.9.
+The cells share prompts, so the pooled interval is too narrow, and the pooled ratio should be read as descriptive.
+Only 5 of the 23 matched rows pass a paired equivalence test at a margin of 0.03, so matching is a calibration rule and not a demonstration of equal means.
+The own-strength and shuffled controls for the two sports cells use clamp levels from before the later corrections, and the formality cells began their calibration at a higher level than the current code would choose, so the control comparisons are descriptive.
+The calibration prompts, the evaluation prompts and the sweep that sets the matching targets overlap, so none of this is a held-out confirmation.
 The matching tolerance of 0.03 is the planned one, and a tighter tolerance would exclude more comparisons.
 The equivalence test planned alongside it was too weak at these sample sizes to be used, so a matched row means only that the means are close, and nothing here rules out a reduction in spread.
 The judges were not validated against human labels and score short fragments, they correlate only moderately, the sampling check uses one cell, and the control runs are not matched in mean.
 """
 
 S10 = r"""
-At matched mean effect, a clamp did not make steering detectably more consistent across prompts in any cell we tested, but most of these cells score the outcome on a nearly binary scale where matching the mean fixes the spread, so the null is weak evidence in those cells.
-The cells with a continuous score give mixed signs: Qwen formality is below one in all three rows (@@form_qwen@@, with unadjusted p-values of @@form_qwen_p@@) and GPT-2 medium formality is at or above one (@@form_gpt@@), and in those cells the edits move the judge score by only a few points. In the first test, on the logit metric, the clamp's spread was larger than the add's at all three effects and the starting position of a prompt explained almost none of the variance of its additive effect.
+At matched mean effect, a clamp did not make steering detectably more consistent across prompts in any cell we tested, whether the outcome is the final score or its change from the unsteered score, but most of these cells score the outcome on a nearly binary scale where matching the mean fixes the spread, so the null is weak evidence in those cells.
+The cells with a continuous score give mixed signs: Qwen formality is below one in all three rows (@@form_qwen@@, with unadjusted p-values of @@form_qwen_p@@) and GPT-2 medium formality is at or above one (@@form_gpt@@), and in those cells the edits move the judge score by only a few points. On the logit difference, the one outcome that is not saturated, the clamp's spread was larger than the add's at all three effects of the first test (one cell, no interval) and, in exploratory calibration sweeps, at @@logit_n_gt1@@ of @@logit_n_eval@@ targets, but the generated-text scores at the weakest target show no widening, and the starting position of a prompt explained almost none of the variance of its additive effect.
 A deployer who wants a per-prompt guarantee will not get it from this study's evidence for the choice between an add and a clamp, and the source of the spread remains unidentified.
 """
 
@@ -275,6 +300,9 @@ BIB = r"""
 \bibitem{braun2025} J.~Braun, C.~Eickhoff, D.~Krueger et al. Understanding (Un)Reliability of Steering Vectors in Language Models. arXiv:2505.22637, 2025.
 \bibitem{ace} T.~Marshall, A.~Scherlis, N.~Belrose. Refusal in LLMs is an Affine Function. arXiv:2411.09003, 2024.
 \bibitem{bao2026} Y.~Bao, Q.~Li, X.~Yu et al. Towards Steering without Sacrifice: Principled Training of Steering Vectors for Prompt-only Interventions. arXiv:2605.05983, 2026.
+\bibitem{chen2026} Y.~Chen, V.~Siu, Y.~Liu et al. Tunable Tool-Call Rates in LLM Agents via Representation Steering. arXiv:2608.25198, 2026.
+\bibitem{bao2602} Y.~Bao, X.~Zhang, J.~Chen et al. Faithful Bi-Directional Model Steering via Distribution Matching and Distributed Interchange Interventions. arXiv:2602.05234, 2026.
+\bibitem{pres2024} I.~Pres, L.~Ruis, E.~Singh Lubana et al. Towards Reliable Evaluation of Behavior Steering Interventions in LLMs. arXiv:2410.17245, 2024.
 \bibitem{caa} N.~Panickssery, N.~Gabrieli, J.~Schulz et al. Steering Llama 2 via Contrastive Activation Addition. arXiv:2312.06681, 2023.
 \bibitem{turner2023} A.~M. Turner, L.~Thiergart, G.~Leech et al. Steering Language Models With Activation Engineering. arXiv:2308.10248, 2023.
 \bibitem{axbench} Z.~Wu, A.~Arora, A.~Geiger et al. AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders. arXiv:2501.17148, 2025.
